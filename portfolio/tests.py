@@ -19,7 +19,7 @@ class PortfolioSiteTests(TestCase):
 
     def test_seed_populates_expected_projects_and_skills(self):
         self.assertGreaterEqual(Project.objects.count(), 10)
-        self.assertGreaterEqual(Skill.objects.count(), 24)
+        self.assertGreaterEqual(Skill.objects.count(), 35)
         self.assertTrue(Project.objects.filter(slug="woodix").exists())
         self.assertTrue(Project.objects.filter(slug="woodix-ai-sales-agent").exists())
         self.assertTrue(Project.objects.filter(slug="naynet-job-portal").exists())
@@ -29,12 +29,27 @@ class PortfolioSiteTests(TestCase):
         self.assertTrue(Project.objects.filter(slug="developer-portfolio").exists())
         self.assertEqual(
             Project.objects.get(slug="naynat-technologies").url,
-            "https://naynat.vercel.app",
+            "https://naynat.vercel.app/",
+        )
+        self.assertEqual(
+            Project.objects.get(slug="paper-submission-system").url,
+            "https://pss-using-python-django-2.onrender.com",
+        )
+        self.assertEqual(
+            Project.objects.get(slug="developer-portfolio").url,
+            "https://my-portfolio7cwty.onrender.com",
         )
         self.assertEqual(
             Project.objects.get(slug="developer-portfolio").github_url,
             "https://github.com/nayandobariya/my-portfolio",
         )
+
+    def test_resume_page_and_pdf_download_reference(self):
+        resp = self.client.get(reverse("resume"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "Nayan_Dobariya_Resume.pdf")
+        self.assertContains(resp, "i Vision Infotech")
+        self.assertContains(resp, "LJKU")
 
     def test_public_pages_return_200_without_broken_asset_refs(self):
         urls = [

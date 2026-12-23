@@ -18,7 +18,7 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DEBUG", "True").lower() in ("true", "1", "yes")
 
-_default_hosts = "localhost,127.0.0.1,.onrender.com,my-portfolio-5.onrender.com"
+_default_hosts = "localhost,127.0.0.1,.onrender.com,my-portfolio-5.onrender.com,my-portfolio7cwty.onrender.com"
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get("ALLOWED_HOSTS", _default_hosts).split(",")
@@ -29,7 +29,7 @@ RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip(
 if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-_default_csrf = "https://*.onrender.com,https://my-portfolio-5.onrender.com"
+_default_csrf = "https://*.onrender.com,https://my-portfolio-5.onrender.com,https://my-portfolio7cwty.onrender.com"
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", _default_csrf).split(",")

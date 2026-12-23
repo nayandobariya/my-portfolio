@@ -1,20 +1,23 @@
+from datetime import date
+
 ABOUT = {
     "title": "Software Developer | Full-Stack Developer | SaaS Builder",
     "description": (
         "I build web applications, backend systems and SaaS products that solve real-world "
         "business problems — inventory, invoices, orders, manufacturing workflows, and the "
         "operational details that spreadsheets stop handling well.\n\n"
-        "Most of my recent work goes into Woodix, a cloud-based, multi-tenant SaaS ERP "
-        "platform developed by NayNat Technologies in Ahmedabad. Alongside that, I work on "
-        "AI-assisted tools, freelance full-stack projects, Django REST APIs, and modern React "
-        "and web interfaces.\n\n"
-        "I have completed a Bachelor of Computer Applications (BCA) and I am currently pursuing "
-        "a Master of Computer Applications (MCA). I care about shipping clean, maintainable "
-        "software that people can actually run in production."
+        "I previously worked as a Software Developer at i Vision Infotech in Ahmedabad "
+        "(Dec 2025 – Mar 2026), building Django/DRF + React.js applications, Celery/Redis "
+        "background workflows, WebSockets and AI/ML resume-matching features. Alongside that, "
+        "I work on Woodix (a multi-tenant SaaS ERP platform from NayNat Technologies) and "
+        "independent full-stack projects.\n\n"
+        "I completed my Bachelor of Computer Applications (BCA) at Lok Jagruti Kendra "
+        "University (LJKU, Ahmedabad) with a 7.50 CGPA (Jul 2023 – May 2026), and I am "
+        "currently pursuing a Master of Computer Applications (MCA)."
     ),
 }
 
-# `level` is stored purely to keep backward compatibility with the existing schema.
+# `level` is stored purely for backward compatibility with the existing schema.
 # Public templates do NOT display fake proficiency percentages.
 SKILLS = [
     # Frontend
@@ -33,11 +36,14 @@ SKILLS = [
     {"name": "Node.js", "level": 100, "category": "Backend", "order": 13, "featured": False},
     {"name": "Express.js", "level": 100, "category": "Backend", "order": 14, "featured": False},
     {"name": "REST APIs", "level": 100, "category": "Backend", "order": 15, "featured": False},
+    {"name": "WebSockets", "level": 100, "category": "Backend", "order": 16, "featured": False},
+    {"name": "C", "level": 100, "category": "Backend", "order": 17, "featured": False},
     # Database
-    {"name": "MySQL", "level": 100, "category": "Database", "order": 20, "featured": False},
-    {"name": "PostgreSQL", "level": 100, "category": "Database", "order": 21, "featured": True},
+    {"name": "PostgreSQL", "level": 100, "category": "Database", "order": 20, "featured": True},
+    {"name": "MySQL", "level": 100, "category": "Database", "order": 21, "featured": False},
     {"name": "SQLite", "level": 100, "category": "Database", "order": 22, "featured": False},
     {"name": "MongoDB", "level": 100, "category": "Database", "order": 23, "featured": False},
+    {"name": "SQL", "level": 100, "category": "Database", "order": 24, "featured": False},
     # Tools & DevOps
     {"name": "Git", "level": 100, "category": "Tools & DevOps", "order": 30, "featured": False},
     {"name": "GitHub", "level": 100, "category": "Tools & DevOps", "order": 31, "featured": False},
@@ -47,6 +53,19 @@ SKILLS = [
     {"name": "Render", "level": 100, "category": "Tools & DevOps", "order": 35, "featured": False},
     {"name": "Vercel", "level": 100, "category": "Tools & DevOps", "order": 36, "featured": False},
     {"name": "AWS EC2", "level": 100, "category": "Tools & DevOps", "order": 37, "featured": False},
+    {"name": "JIRA", "level": 100, "category": "Tools & DevOps", "order": 38, "featured": False},
+    {"name": "VS Code", "level": 100, "category": "Tools & DevOps", "order": 39, "featured": False},
+    # AI / ML & Testing
+    {"name": "NLP", "level": 100, "category": "AI / ML", "order": 40, "featured": False},
+    {"name": "NLTK", "level": 100, "category": "AI / ML", "order": 41, "featured": False},
+    {"name": "scikit-learn", "level": 100, "category": "AI / ML", "order": 42, "featured": False},
+    {"name": "TensorFlow", "level": 100, "category": "AI / ML", "order": 43, "featured": False},
+    {"name": "KNN", "level": 100, "category": "AI / ML", "order": 44, "featured": False},
+    {"name": "PyTest", "level": 100, "category": "Testing & Fundamentals", "order": 50, "featured": False},
+    {"name": "Unittest", "level": 100, "category": "Testing & Fundamentals", "order": 51, "featured": False},
+    {"name": "DSA", "level": 100, "category": "Testing & Fundamentals", "order": 52, "featured": False},
+    {"name": "DBMS", "level": 100, "category": "Testing & Fundamentals", "order": 53, "featured": False},
+    {"name": "OOPS", "level": 100, "category": "Testing & Fundamentals", "order": 54, "featured": False},
 ]
 
 PROJECTS = [
@@ -114,18 +133,23 @@ PROJECTS = [
         "role": "Co-Founder & Full-Stack Developer",
         "url": "",
         "github_url": "https://github.com/nayandobariya/NAYNET",
-        "technologies": "Python, Django, HTML, CSS, AI/ML",
+        "technologies": (
+            "Python 3.11+, Django 4.2.27, HTML5, CSS3, JavaScript, Bootstrap, SQLite, MySQL, "
+            "NLTK, scikit-learn, TensorFlow, KNN, NLP, Celery, Redis, Docker"
+        ),
         "description": (
-            "A Django-based job portal combining standard recruitment workflows with AI-assisted "
-            "candidate matching. Supports candidate and recruiter flows, job applications, resume "
-            "analysis and relevant job recommendations."
+            "A full-stack Django job portal with Admin, Recruiter and Candidate roles, dashboards "
+            "and workflows. Combines secure authentication, job management, resume processing and "
+            "AI/ML-based candidate scoring (NLP, NLTK, scikit-learn, TensorFlow and KNN) with "
+            "interview scheduling, assessments, analytics and IP audit logging."
         ),
         "highlights": "\n".join(
             [
-                "Separate candidate and recruiter workflows",
-                "Job posting, discovery and application tracking",
-                "Resume analysis and skill-based job recommendations",
-                "AI-assisted recruitment pipeline built on Django",
+                "Admin, Recruiter and Candidate role-based dashboards and workflows",
+                "AI/ML resume analysis and candidate scoring (NLP, NLTK, scikit-learn, TensorFlow, KNN)",
+                "Interview scheduling, online assessments, quizzes and admin analytics",
+                "Integrated Celery, Redis, Docker and SQLite/MySQL for async processing",
+                "User IP address tracking and logging for security and audit purposes",
             ]
         ),
     },
@@ -163,19 +187,20 @@ PROJECTS = [
         "role": "Full-Stack Developer",
         "url": "",
         "github_url": "https://github.com/nayandobariya/Tracker",
-        "technologies": "React 19, Vite, Node.js, Express, SQLite, JWT, Google Gemini API",
+        "technologies": "React 19, Vite, JavaScript, Node.js, Express.js, SQLite, JWT, Bcryptjs, Google Gemini API",
         "description": (
-            "A full-stack task and time-tracking web application with JWT authentication, per-user "
-            "data isolation, a persistent real-time stopwatch and a 7-day SVG productivity chart. "
-            "Tasks can be drafted in plain language and optimized using Google Gemini (gemini-1.5-flash), "
-            "with a local rule-based fallback when offline."
+            "A full-stack AI task and time-tracking web application with JWT authentication, "
+            "bcryptjs password hashing, user-level data isolation, a persistent real-time "
+            "stopwatch and 7-day productivity visualizations. Integrates Google Gemini AI for "
+            "natural-language task optimization, categorization and roadmap generation."
         ),
         "highlights": "\n".join(
             [
-                "Signup, login and JWT-protected REST API routes",
-                "Persistent real-time stopwatch with session recovery",
-                "Daily productivity summary and 7-day activity chart",
-                "Optional Gemini task optimizer with rule-based offline fallback",
+                "JWT authentication, bcryptjs hashing and user-level data isolation",
+                "Persistent real-time stopwatch with session restoration",
+                "Daily productivity metrics and 7-day SVG data visualizations",
+                "Google Gemini AI task optimization with rule-based offline fallback",
+                "REST APIs for auth, task management, time logs and summaries",
             ]
         ),
     },
@@ -185,22 +210,23 @@ PROJECTS = [
         "featured": True,
         "order": 6,
         "category": "Web Applications",
-        "status": "Completed",
+        "status": "Live",
         "role": "Python & Django Developer",
-        "url": "",
+        "url": "https://pss-using-python-django-2.onrender.com",
         "github_url": "https://github.com/nayandobariya/PSS-USING-PYTHON-DJANGO",
-        "technologies": "Python, Django, SQLite, Pillow, ReportLab, openpyxl",
+        "technologies": "HTML, CSS, Bootstrap, JavaScript, Python, Django, SQLite3, Render, Git, GitHub, PyTest, Unittest",
         "description": (
-            "A Django web application built for academic paper submission and examination workflows. "
-            "Handles student and teacher registration, admin approvals, paper uploads and reviews, "
-            "online exams, and automated PDF/Excel exports."
+            "A scalable Django web application for academic paper submission, approval and review "
+            "workflows (also referred to as Paper Showing System). Uses asgiref async support, "
+            "dynamic forms, ReportLab PDF generation, OpenPyXL Excel automation, Pillow image "
+            "processing, and timezone-aware data handling."
         ),
         "highlights": "\n".join(
             [
-                "Registration and approval flows for students and faculty",
-                "Paper upload, review and controlled download module",
-                "Built-in online examination module",
-                "Automated PDF (ReportLab) and Excel (openpyxl) reports",
+                "Scalable Django architecture with asynchronous request handling (asgiref)",
+                "Secure registration, approval workflows, file upload/download and dynamic forms",
+                "PDF generation (ReportLab), Excel automation (OpenPyXL) and image processing (Pillow)",
+                "Timezone-aware data handling and optimized SQL queries (pytz, sqlparse)",
             ]
         ),
     },
@@ -259,19 +285,20 @@ PROJECTS = [
         "category": "SaaS",
         "status": "Live",
         "role": "Builder — NayNat Technologies, Ahmedabad",
-        "url": "https://naynat.vercel.app",
+        "url": "https://naynat.vercel.app/",
         "github_url": "",
-        "technologies": "Web Development, SaaS Architecture, Product Engineering",
+        "technologies": "Next.js, React.js, JavaScript, Tailwind CSS, Git, GitHub, Vercel",
         "description": (
-            "Company website and product engineering practice based in Ahmedabad, Gujarat. "
-            "Behind the Woodix multi-tenant SaaS ERP platform (woodix.software) and supporting "
-            "AI sales automation software for growing teams."
+            "Official business and technology website for NayNat Technologies in Ahmedabad. Built "
+            "with reusable React/Next.js components and Tailwind CSS to showcase software services, "
+            "completed and ongoing projects including Woodix (woodix.software), and contact flows."
         ),
         "highlights": "\n".join(
             [
-                "Official website for NayNat Technologies",
-                "Home of the Woodix multi-tenant SaaS ERP platform",
-                "Focused on practical business software and product delivery",
+                "Reusable responsive UI components for services, technologies, projects and contact",
+                "Responsive layouts optimized for desktop, tablet and mobile devices",
+                "Component-based Next.js & React architecture styled with Tailwind CSS",
+                "Deployed on Vercel with interactive navigation and clean spacing",
             ]
         ),
     },
@@ -281,9 +308,9 @@ PROJECTS = [
         "featured": False,
         "order": 10,
         "category": "Full Stack",
-        "status": "Completed",
+        "status": "Live",
         "role": "Full-Stack Developer",
-        "url": "",
+        "url": "https://my-portfolio7cwty.onrender.com",
         "github_url": "https://github.com/nayandobariya/my-portfolio",
         "technologies": "Python, Django, PostgreSQL, WhiteNoise, HTML, CSS, JavaScript",
         "description": (
@@ -294,7 +321,7 @@ PROJECTS = [
         "highlights": "\n".join(
             [
                 "Database-backed projects, skills, experience and notes dashboard",
-                "Dark/light theme, category filtering and print-ready PDF resume",
+                "Dark/light theme, category filtering and downloadable PDF resume",
                 "WhiteNoise compressed static delivery and Render deployment config",
                 "CSRF protection, POST-only admin deletes and honeypot spam guard",
             ]
@@ -304,12 +331,28 @@ PROJECTS = [
 
 EXPERIENCES = [
     {
-        "title": "Independent SaaS Product Developer",
-        "company": "NayNat Technologies",
+        "title": "Software Developer",
+        "company": "i Vision Infotech · Ahmedabad, India",
         "description": (
-            "Designing and building Woodix and supporting AI sales automation tools from "
-            "Ahmedabad — covering multi-tenant Django backends, REST APIs, database modeling, "
-            "frontends and cloud deployment."
+            "Developed full-stack web applications using Python, Django, Django REST Framework "
+            "(DRF) and React.js. Designed RESTful APIs, responsive interfaces and secure backend "
+            "workflows; integrated Celery, Redis, WebSockets and caching for async/real-time "
+            "features; deployed with AWS, Render, Git, GitHub and PyTest/Unittest; and built "
+            "AI/ML resume parsing, job matching and KNN-based candidate similarity features."
+        ),
+        "period_label": "Dec 2025 — Mar 2026",
+        "is_current": False,
+        "is_education": False,
+        "start_date": date(2025, 12, 1),
+        "end_date": date(2026, 3, 31),
+    },
+    {
+        "title": "Independent SaaS Product Developer",
+        "company": "NayNat Technologies · Ahmedabad, India",
+        "description": (
+            "Designing and building Woodix and supporting AI sales automation tools — covering "
+            "multi-tenant Django backends, REST APIs, database modeling, frontends and cloud "
+            "deployment."
         ),
         "period_label": "Ongoing · Product Development",
         "is_current": True,
@@ -331,19 +374,6 @@ EXPERIENCES = [
         "end_date": None,
     },
     {
-        "title": "Software Development Intern",
-        "company": "Software Development Internship",
-        "description": (
-            "Hands-on software development internship focused on real-world application "
-            "building, debugging, backend logic and collaborative development workflows."
-        ),
-        "period_label": "Internship",
-        "is_current": False,
-        "is_education": False,
-        "start_date": None,
-        "end_date": None,
-    },
-    {
         "title": "Master of Computer Applications (MCA)",
         "company": "Postgraduate Degree",
         "description": (
@@ -358,16 +388,16 @@ EXPERIENCES = [
     },
     {
         "title": "Bachelor of Computer Applications (BCA)",
-        "company": "Undergraduate Degree",
+        "company": "Lok Jagruti Kendra University (LJKU) · Ahmedabad",
         "description": (
-            "Completed BCA with a strong foundation in programming, web development, database "
-            "management and software engineering principles."
+            "Completed BCA at Lok Jagruti Kendra University (LJKU - Ahmedabad) with a 7.50 CGPA. "
+            "Built foundations in programming, DSA, DBMS, OOPS, web development and software engineering."
         ),
-        "period_label": "Completed",
+        "period_label": "Jul 2023 — May 2026 · CGPA 7.50",
         "is_current": False,
         "is_education": True,
-        "start_date": None,
-        "end_date": None,
+        "start_date": date(2023, 7, 1),
+        "end_date": date(2026, 5, 31),
     },
 ]
 

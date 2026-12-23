@@ -37,7 +37,14 @@ from .models import (
 
 logger = logging.getLogger("portfolio")
 
-SKILL_CATEGORY_ORDER = ["Frontend", "Backend", "Database", "Tools & DevOps"]
+SKILL_CATEGORY_ORDER = [
+    "Frontend",
+    "Backend",
+    "Database",
+    "Tools & DevOps",
+    "AI / ML",
+    "Testing & Fundamentals",
+]
 
 
 def _group_skills(skills):

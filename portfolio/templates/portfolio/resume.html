@@ -1,7 +1,8 @@
 {% extends 'portfolio/base.html' %}
+{% load static %}
 
 {% block title %}Resume — Nayan Dobariya{% endblock %}
-{% block meta_description %}Resume of Nayan Dobariya — Software Developer, Full-Stack Developer and SaaS Builder in Ahmedabad, Gujarat.{% endblock %}
+{% block meta_description %}Resume of Nayan Dobariya — Software Developer (Python, Django, DRF, React.js), i Vision Infotech, BCA (LJKU, CGPA 7.50), Ahmedabad, Gujarat.{% endblock %}
 
 {% block content %}
 <section class="wrap page-hero no-print">
@@ -9,8 +10,12 @@
     <h1>Nayan Dobariya</h1>
     <p class="lede">Software Developer &middot; Full-Stack Developer &middot; SaaS Builder &middot; Ahmedabad, Gujarat, India</p>
     <div class="actions">
-        <button class="btn btn-primary" type="button" onclick="window.print()">Download / Print PDF</button>
-        <a class="btn btn-secondary" href="{% url 'contact' %}">Contact Me</a>
+        <a class="btn btn-primary" href="{% static 'files/Nayan_Dobariya_Resume.pdf' %}" download="Nayan_Dobariya_Resume.pdf">
+            Download PDF Resume
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        </a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print Page</button>
+        <a class="btn btn-ghost" href="{% url 'contact' %}">Contact Me</a>
     </div>
 </section>
 
@@ -24,36 +29,35 @@
             <div class="resume-contact">
                 <p>Ahmedabad, Gujarat, India</p>
                 <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a> &middot; {{ contact_phone }}</p>
-                <p><a href="{{ github_url }}">github.com/NayanDobariya</a> &middot; <a href="{{ woodix_url }}">woodix.software</a></p>
+                <p><a href="{{ github_url }}">github.com/NayanDobariya</a> &middot; <a href="{{ linkedin_url }}">LinkedIn</a></p>
             </div>
         </header>
 
         <section class="resume-block">
             <h2>Summary</h2>
-            <p>{% if about %}{{ about.description|truncatewords:85 }}{% else %}Full-stack software developer building web applications, scalable Django backends and SaaS products including Woodix at NayNat Technologies.{% endif %}</p>
+            <p>{% if about %}{{ about.description|truncatewords:95 }}{% else %}Full-stack software developer building web applications, scalable Django backends and SaaS products including Woodix at NayNat Technologies.{% endif %}</p>
         </section>
 
         <section class="resume-block">
-            <h2>Technical Skills</h2>
+            <h2>Education</h2>
+            {% for exp in education %}
+                <div class="resume-entry">
+                    <div class="resume-entry-head">
+                        <strong>{{ exp.title }} — {{ exp.company }}</strong>
+                        <span>{{ exp.display_period }}</span>
+                    </div>
+                    <p>{{ exp.description }}</p>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="resume-block">
+            <h2>Skills Summary</h2>
             <div class="resume-skills">
                 {% for category, items in grouped_skills.items %}
                     <p><strong>{{ category }}:</strong> {% for skill in items %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
                 {% endfor %}
             </div>
-        </section>
-
-        <section class="resume-block">
-            <h2>Projects</h2>
-            {% for project in projects %}
-                <div class="resume-entry">
-                    <div class="resume-entry-head">
-                        <strong>{{ project.title }}</strong>
-                        <span>{% if project.status %}{{ project.status }}{% endif %}</span>
-                    </div>
-                    <p class="resume-meta">{{ project.technologies }}{% if project.url %} &middot; {{ project.url }}{% elif project.github_url %} &middot; {{ project.github_url }}{% endif %}</p>
-                    <p>{{ project.description|truncatechars:220 }}</p>
-                </div>
-            {% endfor %}
         </section>
 
         <section class="resume-block">
@@ -70,14 +74,15 @@
         </section>
 
         <section class="resume-block">
-            <h2>Education</h2>
-            {% for exp in education %}
+            <h2>Projects</h2>
+            {% for project in projects %}
                 <div class="resume-entry">
                     <div class="resume-entry-head">
-                        <strong>{{ exp.title }}</strong>
-                        <span>{{ exp.display_period }}</span>
+                        <strong>{{ project.title }}</strong>
+                        <span>{% if project.status %}{{ project.status }}{% endif %}</span>
                     </div>
-                    <p>{{ exp.description }}</p>
+                    <p class="resume-meta">{{ project.technologies }}{% if project.url %} &middot; <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.url }}</a>{% endif %}{% if project.github_url %} &middot; <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}</p>
+                    <p>{{ project.description|truncatechars:240 }}</p>
                 </div>
             {% endfor %}
         </section>
