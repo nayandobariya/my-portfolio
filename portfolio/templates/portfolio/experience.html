@@ -1,90 +1,53 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}Experience - Portfolio{% endblock %}
+{% block title %}Experience &amp; Education — Nayan Dobariya{% endblock %}
+{% block meta_description %}Education and software development experience of Nayan Dobariya: BCA completed, MCA pursuing, internship, freelance development and SaaS product engineering.{% endblock %}
 
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <h1 class="text-center mb-5">My Experience</h1>
+<section class="wrap page-hero">
+    <p class="kicker">Experience &amp; Education</p>
+    <h1>Background &amp; journey</h1>
+    <p class="lede">An honest timeline of practical development work, product building and formal education — with no invented titles or dates.</p>
+</section>
 
-        <!-- Work Experience -->
-        <div class="row mb-5">
-            <div class="col-12">
-                <h2 class="mb-4">Work Experience</h2>
-                <div class="timeline">
-                    {% for exp in work_experience %}
-                    <div class="timeline-item mb-4">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h5>{{ exp.title }}</h5>
-                            <h6 class="text-muted">{{ exp.company }}</h6>
-                            <p class="text-muted">{{ exp.start_date|date:"M Y" }} - {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</p>
-                            <p>{{ exp.description }}</p>
-                        </div>
+<section class="wrap section">
+    <div class="dual-timeline">
+        <div>
+            <h2 class="timeline-heading">Experience</h2>
+            <div class="timeline">
+                {% for exp in work_experience %}
+                <article class="tl-item">
+                    <span class="tl-dot" aria-hidden="true"></span>
+                    <div class="tl-meta">
+                        <span class="tl-when">{{ exp.display_period }}</span>
+                        <span class="tl-org">{{ exp.company }}</span>
                     </div>
-                    {% endfor %}
-                </div>
+                    <h3>{{ exp.title }}</h3>
+                    <p>{{ exp.description }}</p>
+                </article>
+                {% empty %}
+                <div class="empty">Work history will appear here.</div>
+                {% endfor %}
             </div>
         </div>
-
-        <!-- Education -->
-        <div class="row">
-            <div class="col-12">
-                <h2 class="mb-4">Education</h2>
-                <div class="timeline">
-                    {% for exp in education %}
-                    <div class="timeline-item mb-4">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h5>{{ exp.title }}</h5>
-                            <h6 class="text-muted">{{ exp.company }}</h6>
-                            <p class="text-muted">{{ exp.start_date|date:"M Y" }} - {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</p>
-                            <p>{{ exp.description }}</p>
-                        </div>
+        <div>
+            <h2 class="timeline-heading">Education</h2>
+            <div class="timeline">
+                {% for exp in education %}
+                <article class="tl-item">
+                    <span class="tl-dot" aria-hidden="true"></span>
+                    <div class="tl-meta">
+                        <span class="tl-when">{{ exp.display_period }}</span>
+                        <span class="tl-org">{{ exp.company }}</span>
                     </div>
-                    {% endfor %}
-                </div>
+                    <h3>{{ exp.title }}</h3>
+                    <p>{{ exp.description }}</p>
+                </article>
+                {% empty %}
+                <div class="empty">Education history will appear here.</div>
+                {% endfor %}
             </div>
         </div>
     </div>
 </section>
-
-<style>
-.timeline {
-    position: relative;
-    padding-left: 30px;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 15px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: #007bff;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 20px;
-}
-
-.timeline-marker {
-    position: absolute;
-    left: -22px;
-    top: 5px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #007bff;
-    border: 2px solid #fff;
-}
-
-.timeline-content {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 5px;
-}
-</style>
 {% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Resume — Nayan Dobariya{% endblock %}
+{% block meta_description %}Resume of Nayan Dobariya — Software Developer, Full-Stack Developer and SaaS Builder in Ahmedabad, Gujarat.{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero no-print">
+    <p class="kicker">Resume</p>
+    <h1>Nayan Dobariya</h1>
+    <p class="lede">Software Developer &middot; Full-Stack Developer &middot; SaaS Builder &middot; Ahmedabad, Gujarat, India</p>
+    <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="window.print()">Download / Print PDF</button>
+        <a class="btn btn-secondary" href="{% url 'contact' %}">Contact Me</a>
+    </div>
+</section>
+
+<section class="wrap section-tight">
+    <article class="resume">
+        <header class="resume-header">
+            <div>
+                <h1>Nayan Dobariya</h1>
+                <p class="resume-title">{{ about.title|default:"Software Developer | Full-Stack Developer | SaaS Builder" }}</p>
+            </div>
+            <div class="resume-contact">
+                <p>Ahmedabad, Gujarat, India</p>
+                <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a> &middot; {{ contact_phone }}</p>
+                <p><a href="{{ github_url }}">github.com/NayanDobariya</a> &middot; <a href="{{ woodix_url }}">woodix.software</a></p>
+            </div>
+        </header>
+
+        <section class="resume-block">
+            <h2>Summary</h2>
+            <p>{% if about %}{{ about.description|truncatewords:85 }}{% else %}Full-stack software developer building web applications, scalable Django backends and SaaS products including Woodix at NayNat Technologies.{% endif %}</p>
+        </section>
+
+        <section class="resume-block">
+            <h2>Technical Skills</h2>
+            <div class="resume-skills">
+                {% for category, items in grouped_skills.items %}
+                    <p><strong>{{ category }}:</strong> {% for skill in items %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="resume-block">
+            <h2>Projects</h2>
+            {% for project in projects %}
+                <div class="resume-entry">
+                    <div class="resume-entry-head">
+                        <strong>{{ project.title }}</strong>
+                        <span>{% if project.status %}{{ project.status }}{% endif %}</span>
+                    </div>
+                    <p class="resume-meta">{{ project.technologies }}{% if project.url %} &middot; {{ project.url }}{% elif project.github_url %} &middot; {{ project.github_url }}{% endif %}</p>
+                    <p>{{ project.description|truncatechars:220 }}</p>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="resume-block">
+            <h2>Experience</h2>
+            {% for exp in work %}
+                <div class="resume-entry">
+                    <div class="resume-entry-head">
+                        <strong>{{ exp.title }} — {{ exp.company }}</strong>
+                        <span>{{ exp.display_period }}</span>
+                    </div>
+                    <p>{{ exp.description }}</p>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="resume-block">
+            <h2>Education</h2>
+            {% for exp in education %}
+                <div class="resume-entry">
+                    <div class="resume-entry-head">
+                        <strong>{{ exp.title }}</strong>
+                        <span>{{ exp.display_period }}</span>
+                    </div>
+                    <p>{{ exp.description }}</p>
+                </div>
+            {% endfor %}
+        </section>
+    </article>
+</section>
+{% endblock %}

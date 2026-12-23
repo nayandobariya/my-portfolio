@@ -1,0 +1,109 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{{ project.title }} — Nayan Dobariya{% endblock %}
+{% block meta_description %}{{ project.description|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ project.title }} — Nayan Dobariya{% endblock %}
+{% block og_description %}{{ project.description|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+    <a class="back-link" href="{% url 'projects' %}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        All projects
+    </a>
+    <div class="detail-head-meta">
+        <span class="kicker">{{ project.category|default:"Project" }}</span>
+        {% if project.status %}
+            <span class="status-pill status-{{ project.status_tone }}">{{ project.status }}</span>
+        {% endif %}
+    </div>
+    <h1>{{ project.title }}</h1>
+    {% if project.role %}<p class="lede">{{ project.role }}</p>{% endif %}
+</section>
+
+<section class="wrap detail section-tight">
+    <article class="detail-main">
+        <div class="detail-cover {{ project.visual_variant }}">
+            {% if project.image %}
+                <img
+                    src="{{ project.image.url }}"
+                    alt="{{ project.title }} screenshot"
+                    width="960"
+                    height="500"
+                    fetchpriority="high"
+                    decoding="async"
+                    data-img-fallback
+                >
+            {% endif %}
+            <div class="cover-art cover-art-lg"{% if project.image %} hidden{% endif %}>
+                <div class="cover-center">
+                    <span class="cover-initials">{{ project.initials }}</span>
+                    <span class="cover-subtitle">{{ project.title }}</span>
+                </div>
+            </div>
+        </div>
+
+        <h2>Overview</h2>
+        <p class="prose">{{ project.description }}</p>
+
+        {% if project.highlight_list %}
+            <h2>Key features &amp; scope</h2>
+            <ul class="highlights">
+                {% for item in project.highlight_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="actions" style="margin-top: 28px;">
+            {% if project.url %}
+                <a class="btn btn-primary" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+                    Visit Live Site
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>
+                </a>
+            {% endif %}
+            {% if project.github_url %}
+                <a class="btn btn-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            {% endif %}
+            <a class="btn btn-ghost" href="{% url 'projects' %}">Browse More Work</a>
+        </div>
+    </article>
+
+    <aside class="side-box">
+        <dl>
+            {% if project.status %}
+                <dt>Status</dt>
+                <dd><span class="status-pill status-{{ project.status_tone }}">{{ project.status }}</span></dd>
+            {% endif %}
+            {% if project.category %}
+                <dt>Category</dt>
+                <dd>{{ project.category }}</dd>
+            {% endif %}
+            {% if project.role %}
+                <dt>Role</dt>
+                <dd>{{ project.role }}</dd>
+            {% endif %}
+            {% if project.tech_list %}
+                <dt>Technology Stack</dt>
+                <dd>
+                    <ul class="pill-list pill-list-sm">
+                        {% for tech in project.tech_list %}
+                            <li>{{ tech }}</li>
+                        {% endfor %}
+                    </ul>
+                </dd>
+            {% endif %}
+        </dl>
+
+        {% if others %}
+            <div class="side-divider"></div>
+            <p class="side-subhead">Other Projects</p>
+            <ul class="side-links">
+                {% for item in others %}
+                    <li><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Server error — Nayan Dobariya{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="wrap page-hero">
+    <p class="kicker">500</p>
+    <h1>Something went wrong on our side.</h1>
+    <p class="lede">Please refresh in a moment or head back home.</p>
+    <div class="actions">
+        <a class="btn btn-primary" href="{% url 'home' %}">Back home</a>
+        <a class="btn btn-ghost" href="{% url 'contact' %}">Contact</a>
+    </div>
+</section>
+{% endblock %}

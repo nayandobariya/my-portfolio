@@ -1,29 +1,28 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}{{ post.title }} - Blog{% endblock %}
+{% block title %}{{ post.title }} — Nayan Dobariya{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.content|truncatechars:155 }}{% endblock %}
+{% block og_type %}article{% endblock %}
 
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <article>
-                    <header class="mb-4">
-                        <h1 class="mb-3">{{ post.title }}</h1>
-                        <p class="text-muted">Published on {{ post.published_at|date:"F d, Y" }}</p>
-                        {% if post.image %}
-                            <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid mb-4">
-                        {% endif %}
-                    </header>
-                    <div class="content">
-                        {{ post.content|safe }}
-                    </div>
-                </article>
-                <div class="mt-4">
-                    <a href="{% url 'blog' %}" class="btn btn-secondary">← Back to Blog</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<article class="wrap page-hero section-tight">
+    <a class="back-link" href="{% url 'blog' %}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        All notes
+    </a>
+    <p class="kicker">{{ post.published_at|date:"j F Y" }}</p>
+    <h1>{{ post.title }}</h1>
+    {% if post.image %}
+        <img
+            src="{{ post.image.url }}"
+            alt="{{ post.title }}"
+            width="960"
+            height="480"
+            class="article-cover"
+            decoding="async"
+            data-img-fallback
+        >
+    {% endif %}
+    <div class="prose article-body">{{ post.content|linebreaks }}</div>
+</article>
 {% endblock %}

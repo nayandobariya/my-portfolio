@@ -1,0 +1,14 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Page not found — Nayan Dobariya{% endblock %}
+{% block meta_robots %}noindex,nofollow{% endblock %}
+{% block content %}
+<section class="wrap page-hero">
+    <p class="kicker">404</p>
+    <h1>That page isn&rsquo;t here.</h1>
+    <p class="lede">The URL may have moved or been typed incorrectly. Browse the projects list or return home.</p>
+    <div class="actions">
+        <a class="btn btn-primary" href="{% url 'home' %}">Back Home</a>
+        <a class="btn btn-secondary" href="{% url 'projects' %}">View Projects</a>
+    </div>
+</section>
+{% endblock %}

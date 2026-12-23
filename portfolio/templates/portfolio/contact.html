@@ -1,52 +1,85 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}Contact - Portfolio{% endblock %}
+{% block title %}Contact — Nayan Dobariya{% endblock %}
+{% block meta_description %}Get in touch with Nayan Dobariya for software engineering roles, Django/full-stack development, or SaaS product collaborations.{% endblock %}
 
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <h1 class="text-center mb-5">Contact Me</h1>
-                {% if messages %}
-                    {% for message in messages %}
-                        {% if message.tags == 'error' %}
-                            <div class="alert alert-danger">{{ message }}</div>
-                        {% else %}
-                            <div class="alert alert-success">{{ message }}</div>
-                        {% endif %}
+<section class="wrap page-hero">
+    <p class="kicker">Contact</p>
+    <h1>Start a conversation</h1>
+    <p class="lede">Hiring for a software developer role, need a full-stack web application, or want to talk about SaaS builds? Send a message below or email me directly.</p>
+</section>
+
+<section class="wrap detail section-tight">
+    <div>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if 'error' in message.tags %}alert-error{% else %}alert-success{% endif %}" role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="form" novalidate>
+            {% csrf_token %}
+            <div class="hp-wrap" aria-hidden="true">
+                <label for="{{ form.website.id_for_label }}">Website</label>
+                {{ form.website }}
+            </div>
+
+            <div class="form-row-2">
+                <div class="field">
+                    <label for="{{ form.name.id_for_label }}">Full Name</label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}
+                        <p class="field-error">{{ error }}</p>
                     {% endfor %}
-                {% endif %}
-                <div class="card">
-                    <div class="card-body">
-                        <form method="post">
-                            {% csrf_token %}
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
-                                    {{ form.name }}
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
-                                    {{ form.email }}
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="{{ form.subject.id_for_label }}" class="form-label">Subject</label>
-                                {{ form.subject }}
-                            </div>
-                            <div class="mb-3">
-                                <label for="{{ form.message.id_for_label }}" class="form-label">Message</label>
-                                {{ form.message }}
-                            </div>
-                            <div class="text-center">
-                                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
-                            </div>
-                        </form>
-                    </div>
+                </div>
+                <div class="field">
+                    <label for="{{ form.email.id_for_label }}">Email</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
                 </div>
             </div>
-        </div>
+
+            <div class="field">
+                <label for="{{ form.subject.id_for_label }}">Subject</label>
+                {{ form.subject }}
+                {% for error in form.subject.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.message.id_for_label }}">Message</label>
+                {{ form.message }}
+                {% for error in form.message.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button class="btn btn-primary btn-submit" type="submit">Send Message</button>
+        </form>
     </div>
+
+    <aside class="side-box">
+        <p class="side-subhead" style="margin-top:0;">Direct Contact</p>
+        <dl>
+            <dt>Email</dt>
+            <dd><a class="inline-link" href="mailto:{{ contact_email }}">{{ contact_email }}</a></dd>
+            <dt>Phone</dt>
+            <dd><a class="inline-link" href="tel:+919925410332">{{ contact_phone }}</a></dd>
+            <dt>Location</dt>
+            <dd>Ahmedabad, Gujarat, India</dd>
+            <dt>GitHub</dt>
+            <dd><a class="inline-link" href="{{ github_url }}" target="_blank" rel="noopener noreferrer">github.com/NayanDobariya</a></dd>
+            <dt>LinkedIn</dt>
+            <dd><a class="inline-link" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/nayan-dobariya</a></dd>
+            <dt>Product</dt>
+            <dd><a class="inline-link" href="{{ woodix_url }}" target="_blank" rel="noopener noreferrer">woodix.software</a></dd>
+        </dl>
+    </aside>
 </section>
 {% endblock %}

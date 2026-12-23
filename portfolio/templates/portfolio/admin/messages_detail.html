@@ -1,34 +1,31 @@
 {% extends 'portfolio/admin/base.html' %}
 
-{% block title %}Message Details - Admin{% endblock %}
+{% block title %}Message Details — Admin{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h3>Message from {{ message.name }}</h3>
-                <small class="text-muted">Received on {{ message.created_at|date:"F d, Y H:i" }}</small>
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h3 class="h5 mb-1">Message from {{ contact_message.name }}</h3>
+                <small class="text-muted">Received {{ contact_message.created_at|date:"F d, Y H:i" }}</small>
             </div>
             <div class="card-body">
-                <div class="mb-3">
-                    <strong>Name:</strong> {{ message.name }}
-                </div>
-                <div class="mb-3">
-                    <strong>Email:</strong> <a href="mailto:{{ message.email }}">{{ message.email }}</a>
-                </div>
-                <div class="mb-3">
-                    <strong>Subject:</strong> {{ message.subject }}
-                </div>
-                <div class="mb-3">
+                <p><strong>Name:</strong> {{ contact_message.name }}</p>
+                <p><strong>Email:</strong> <a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></p>
+                <p><strong>Subject:</strong> {{ contact_message.subject }}</p>
+                <div class="mb-4">
                     <strong>Message:</strong>
-                    <div class="border p-3 bg-light">
-                        {{ message.message|linebreaks }}
+                    <div class="border rounded p-3 bg-light mt-2">
+                        {{ contact_message.message|linebreaks }}
                     </div>
                 </div>
                 <div class="d-flex justify-content-between">
                     <a href="{% url 'admin_messages_list' %}" class="btn btn-secondary">Back to Messages</a>
-                    <a href="{% url 'admin_messages_delete' message.pk %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this message?')">Delete</a>
+                    <form method="post" action="{% url 'admin_messages_delete' contact_message.pk %}" onsubmit="return confirm('Delete this message?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
                 </div>
             </div>
         </div>

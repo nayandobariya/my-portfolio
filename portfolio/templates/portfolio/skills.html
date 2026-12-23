@@ -1,29 +1,31 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}Skills - Portfolio{% endblock %}
+{% block title %}Skills — Nayan Dobariya{% endblock %}
+{% block meta_description %}Technical skills of Nayan Dobariya across Frontend (React, Next.js, JavaScript), Backend (Python, Django, DRF, Node.js), Databases (PostgreSQL, MySQL, MongoDB) and DevOps (Docker, Redis, Celery, Render, AWS EC2).{% endblock %}
 
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <h1 class="text-center mb-5">My Skills</h1>
-        <div class="row">
-            {% for skill in skills %}
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ skill.name }}</h5>
-                        {% if skill.category %}
-                            <p class="text-muted">{{ skill.category }}</p>
-                        {% endif %}
-                        <div class="progress mb-2">
-                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.level }}%" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                        <small class="text-muted">{{ skill.level }}% Proficiency</small>
-                    </div>
-                </div>
-            </div>
+<section class="wrap page-hero">
+    <p class="kicker">Skills</p>
+    <h1>Tools &amp; technologies</h1>
+    <p class="lede">Organized by stack layer — focused on real engineering work without inflated percentage bars.</p>
+</section>
+
+<section class="wrap section">
+    {% if grouped %}
+        <div class="skill-groups">
+            {% for category, items in grouped.items %}
+            <section class="skill-group-card skill-group-lg">
+                <h2>{{ category }}</h2>
+                <ul class="pill-list">
+                    {% for skill in items %}
+                        <li>{{ skill.name }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
             {% endfor %}
         </div>
-    </div>
+    {% else %}
+        <div class="empty">Skills will appear here after they are added.</div>
+    {% endif %}
 </section>
 {% endblock %}

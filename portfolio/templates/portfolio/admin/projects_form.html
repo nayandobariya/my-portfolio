@@ -1,32 +1,39 @@
 {% extends 'portfolio/admin/base.html' %}
 
-{% block title %}{% if project %}Edit{% else %}Add{% endif %} Project - Admin{% endblock %}
+{% block title %}{% if project %}Edit{% else %}Add{% endif %} Project — Admin{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h3>{% if project %}Edit{% else %}Add{% endif %} Project</h3>
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h3 class="h5 mb-0">{% if project %}Edit{% else %}Add{% endif %} Project</h3>
             </div>
             <div class="card-body">
                 <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
                     {% for field in form %}
                         <div class="mb-3">
-                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                            {{ field }}
+                            {% if field.field.widget.input_type == 'checkbox' %}
+                                <div class="form-check">
+                                    {{ field }}
+                                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                </div>
+                            {% else %}
+                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                            {% endif %}
                             {% if field.help_text %}
                                 <div class="form-text">{{ field.help_text }}</div>
                             {% endif %}
                             {% for error in field.errors %}
-                                <div class="text-danger">{{ error }}</div>
+                                <div class="text-danger small">{{ error }}</div>
                             {% endfor %}
                         </div>
                     {% endfor %}
                     {% if project and project.image %}
                         <div class="mb-3">
-                            <small class="text-muted">Current image: <a href="{{ project.image.url }}" target="_blank">View</a></small>
+                            <small class="text-muted">Current image: <a href="{{ project.image.url }}" target="_blank" rel="noopener noreferrer">View</a></small>
                         </div>
                     {% endif %}
                     <div class="d-flex justify-content-between">

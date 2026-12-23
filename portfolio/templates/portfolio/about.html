@@ -1,28 +1,79 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}About - Portfolio{% endblock %}
+{% block title %}About — Nayan Dobariya{% endblock %}
+{% block meta_description %}About Nayan Dobariya, a Python &amp; Django full-stack developer and SaaS builder based in Ahmedabad, Gujarat, India.{% endblock %}
 
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <h1 class="text-center mb-4">About Me</h1>
-                {% if about %}
-                    <div class="text-center mb-4">
-                        {% if about.profile_image %}
-                            <img src="{{ about.profile_image.url }}" alt="Profile" class="img-fluid rounded-circle mb-3" style="max-width: 200px;">
-                        {% else %}
-                            <img src="https://via.placeholder.com/200x200" alt="Profile" class="img-fluid rounded-circle mb-3">
-                        {% endif %}
-                    </div>
-                    <h2 class="text-center">{{ about.title }}</h2>
-                    <p class="lead text-center">{{ about.description }}</p>
-                {% else %}
-                    <p class="lead text-center">About section content will be added soon.</p>
-                {% endif %}
+<section class="wrap page-hero">
+    <p class="kicker">About</p>
+    <h1>{{ about.title|default:"Software Developer | Full-Stack Developer | SaaS Builder" }}</h1>
+</section>
+
+<section class="wrap section-tight">
+    <div class="detail">
+        <div class="detail-main">
+            {% if about %}
+                <div class="prose">{{ about.description|linebreaks }}</div>
+            {% else %}
+                <div class="prose">
+                    <p>I&rsquo;m Nayan Dobariya, a software developer in Ahmedabad building web applications, backend systems and SaaS products, with most of my recent focus on Woodix at NayNat Technologies.</p>
+                </div>
+            {% endif %}
+
+            {% if work %}
+                <h2>Experience snapshot</h2>
+                <div class="timeline">
+                    {% for exp in work %}
+                    <article class="tl-item">
+                        <span class="tl-dot" aria-hidden="true"></span>
+                        <div class="tl-meta">
+                            <span class="tl-when">{{ exp.display_period }}</span>
+                            <span class="tl-org">{{ exp.company }}</span>
+                        </div>
+                        <h4>{{ exp.title }}</h4>
+                        <p>{{ exp.description }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="actions" style="margin-top:28px;">
+                <a class="btn btn-primary" href="{% url 'projects' %}">Explore My Work</a>
+                <a class="btn btn-secondary" href="{% url 'resume' %}">View Resume</a>
             </div>
         </div>
+
+        <aside class="side-box">
+            {% if about and about.profile_image %}
+                <img
+                    src="{{ about.profile_image.url }}"
+                    alt="Nayan Dobariya"
+                    width="320"
+                    height="360"
+                    class="side-portrait"
+                    decoding="async"
+                    data-img-fallback
+                >
+                <div class="side-monogram" hidden aria-hidden="true">ND</div>
+            {% else %}
+                <div class="side-monogram" aria-hidden="true">ND</div>
+            {% endif %}
+            <dl>
+                <dt>Location</dt>
+                <dd>Ahmedabad, Gujarat, India</dd>
+                <dt>Education</dt>
+                <dd>MCA (Currently pursuing)<br>BCA (Completed)</dd>
+                <dt>Primary Focus</dt>
+                <dd>Python, Django, REST APIs, Full-Stack Web Apps, SaaS</dd>
+                <dt>Email</dt>
+                <dd><a class="inline-link" href="mailto:{{ contact_email }}">{{ contact_email }}</a></dd>
+                <dt>Links</dt>
+                <dd class="inline-links">
+                    <a class="inline-link" href="{{ github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="inline-link" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </dd>
+            </dl>
+        </aside>
     </div>
 </section>
 {% endblock %}
