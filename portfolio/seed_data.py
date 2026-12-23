@@ -163,12 +163,12 @@ PROJECTS = [
         "role": "Full-Stack Developer",
         "url": "",
         "github_url": "https://github.com/nayandobariya/Tracker",
-        "technologies": "React, Vite, Node.js, Express, SQLite, JWT, Google Gemini API",
+        "technologies": "React 19, Vite, Node.js, Express, SQLite, JWT, Google Gemini API",
         "description": (
             "A full-stack task and time-tracking web application with JWT authentication, per-user "
-            "data isolation, a persistent stopwatch and a 7-day productivity chart. Tasks can be "
-            "drafted in plain language and optionally enriched using Google Gemini, with a local "
-            "fallback when offline."
+            "data isolation, a persistent real-time stopwatch and a 7-day SVG productivity chart. "
+            "Tasks can be drafted in plain language and optimized using Google Gemini (gemini-1.5-flash), "
+            "with a local rule-based fallback when offline."
         ),
         "highlights": "\n".join(
             [
@@ -259,19 +259,44 @@ PROJECTS = [
         "category": "SaaS",
         "status": "Live",
         "role": "Builder — NayNat Technologies, Ahmedabad",
-        "url": "https://www.woodix.software",
+        "url": "https://naynat.vercel.app",
         "github_url": "",
         "technologies": "Web Development, SaaS Architecture, Product Engineering",
         "description": (
-            "Company and product engineering initiatives based in Ahmedabad, Gujarat. Focused on "
-            "practical SaaS and business software including Woodix and supporting AI automation "
-            "tools for growing teams."
+            "Company website and product engineering practice based in Ahmedabad, Gujarat. "
+            "Behind the Woodix multi-tenant SaaS ERP platform (woodix.software) and supporting "
+            "AI sales automation software for growing teams."
         ),
         "highlights": "\n".join(
             [
+                "Official website for NayNat Technologies",
                 "Home of the Woodix multi-tenant SaaS ERP platform",
-                "Practical software initiatives built for real business workflows",
-                "Focused on long-term maintainability and product delivery",
+                "Focused on practical business software and product delivery",
+            ]
+        ),
+    },
+    {
+        "title": "Developer Portfolio",
+        "slug": "developer-portfolio",
+        "featured": False,
+        "order": 10,
+        "category": "Full Stack",
+        "status": "Completed",
+        "role": "Full-Stack Developer",
+        "url": "",
+        "github_url": "https://github.com/nayandobariya/my-portfolio",
+        "technologies": "Python, Django, PostgreSQL, WhiteNoise, HTML, CSS, JavaScript",
+        "description": (
+            "This portfolio platform built with Django and PostgreSQL/SQLite. Includes a custom "
+            "dark/light design system, filterable project showcase, validated contact form with "
+            "honeypot spam protection, SEO sitemaps, structured data and a staff content dashboard."
+        ),
+        "highlights": "\n".join(
+            [
+                "Database-backed projects, skills, experience and notes dashboard",
+                "Dark/light theme, category filtering and print-ready PDF resume",
+                "WhiteNoise compressed static delivery and Render deployment config",
+                "CSRF protection, POST-only admin deletes and honeypot spam guard",
             ]
         ),
     },

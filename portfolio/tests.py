@@ -18,13 +18,22 @@ class PortfolioSiteTests(TestCase):
         )
 
     def test_seed_populates_expected_projects_and_skills(self):
-        self.assertGreaterEqual(Project.objects.count(), 9)
+        self.assertGreaterEqual(Project.objects.count(), 10)
         self.assertGreaterEqual(Skill.objects.count(), 24)
         self.assertTrue(Project.objects.filter(slug="woodix").exists())
         self.assertTrue(Project.objects.filter(slug="woodix-ai-sales-agent").exists())
         self.assertTrue(Project.objects.filter(slug="naynet-job-portal").exists())
         self.assertTrue(
             Project.objects.filter(slug="handicraft-business-management-software").exists()
+        )
+        self.assertTrue(Project.objects.filter(slug="developer-portfolio").exists())
+        self.assertEqual(
+            Project.objects.get(slug="naynat-technologies").url,
+            "https://naynat.vercel.app",
+        )
+        self.assertEqual(
+            Project.objects.get(slug="developer-portfolio").github_url,
+            "https://github.com/nayandobariya/my-portfolio",
         )
 
     def test_public_pages_return_200_without_broken_asset_refs(self):

@@ -131,6 +131,7 @@ class Project(models.Model):
             "resume-matcher-api": "v-cyan",
             "doctor-appointment-management": "v-emerald",
             "naynat-technologies": "v-amber",
+            "developer-portfolio": "v-violet",
         }
         return slug_map.get(self.slug, "v-slate")
 
